@@ -192,7 +192,7 @@ a{color:var(--cyan);font-weight:600}
 .link-card em{color:var(--cyan);font-style:normal;font-size:12.5px;font-weight:700;display:block;margin-top:9px}
 footer{margin-top:44px;padding:24px;color:var(--muted);font-size:13px;line-height:1.75}
 footer b{color:var(--ink)}
-#screenTest{position:fixed;inset:0;z-index:200;display:none;place-items:end center;padding:26px;cursor:pointer}
+#screenTest{position:fixed;inset:0;z-index:290;display:none;place-items:end center;padding:26px;cursor:pointer}
 #screenTest.show{display:grid}
 #screenTest span{background:rgba(0,0,0,.55);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;max-width:calc(100vw - 120px);text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -414,6 +414,123 @@ html[lang="bn"] .tabs button{white-space:normal;line-height:1.25}
 html[lang="bn"] .rail-btn small{font-size:9px}
 @media(max-width:560px){html[lang="bn"] .rail-btn small{font-size:6.8px}html[lang="bn"] .tabs button{font-size:11px}}
 </style>
+<style>
+/* ===== Boro tool section + click-e boro panel + asol keyboard layout ===== */
+.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(min-width:901px){.tools>.tool:last-child:nth-child(odd){grid-column:span 2}}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tool{padding:26px;container-type:inline-size;display:flex;flex-direction:column}
+.tool h3{font-size:19px;gap:11px}
+.tool h3 svg{width:24px;height:24px}
+.tool p{font-size:14px}
+.tool .field{min-height:54px;font-size:15.5px}
+.tool .btn{min-height:54px;font-size:15px}
+.tool .btn.small{min-height:48px;font-size:14px;padding:11px 18px}
+.tool.expandable{cursor:pointer}
+.tool-head{display:flex;align-items:flex-start;gap:12px}
+.tool-head h3{flex:1;min-width:0}
+.expand-btn{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,214,205,.12);color:var(--ink);font-size:13px;font-weight:700;transition:all .2s}
+.expand-btn:hover{background:rgba(255,90,78,.34);transform:translateY(-1px)}
+.expand-btn svg{width:16px;height:16px;stroke:currentColor;flex:none}
+
+/* screen test swatches — boro */
+.swatches{gap:12px;flex:1;align-content:stretch}
+.sw{flex:1 1 64px;max-width:130px;width:auto;height:auto;min-height:78px;border-radius:18px;position:relative;padding:0}
+.sw-label{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);background:rgba(0,0,0,.52);color:#fff;
+  font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+
+/* asol keyboard layout */
+.kbd-board{margin-top:16px;padding:14px;border-radius:22px;border:1px solid var(--line2);
+  background:linear-gradient(160deg,rgba(20,2,8,.58),rgba(70,10,28,.48));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 26px rgba(0,0,0,.38)}
+.kbd-row{display:flex;gap:6px;margin-bottom:6px}
+.kbd-row:last-child{margin-bottom:0}
+.kbd{flex:var(--u,1) 1 0;min-width:0;min-height:52px;padding:6px 2px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;border-radius:11px;
+  border:1px solid rgba(255,205,195,.30);border-bottom-width:3px;
+  background:linear-gradient(180deg,rgba(255,225,215,.17),rgba(90,18,38,.58));color:#ffe9e2;
+  font-size:14px;font-weight:700;line-height:1.1;text-align:center;user-select:none;-webkit-user-select:none;
+  transition:background .15s,color .15s,transform .08s,border-color .15s}
+.kbd small{font-size:10px;color:var(--faint);font-weight:600;line-height:1}
+.kbd.wide{align-items:flex-start;padding-left:10px}
+.kbd.right{align-items:flex-end;padding-right:10px}
+.kbd.fn{min-height:40px;font-size:11.5px;border-radius:9px}
+.kbd.hit{background:linear-gradient(180deg,rgba(53,224,161,.52),rgba(14,105,74,.68));color:#eafff5;border-color:var(--mint)}
+.kbd.hit small{color:#b9f4dc}
+.kbd.down{transform:translateY(2px);border-bottom-width:1px;filter:brightness(1.4)}
+.kbd-spacer{flex:var(--u,.33) 1 0}
+.kbd-arrows{flex:1 1 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kbd-arrows .kbd{min-height:0;flex:1;font-size:11px;padding:1px}
+.k-short{display:none}
+.kbd-progress{height:12px;border-radius:999px;background:rgba(20,2,8,.52);border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.kbd-progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#35e0a1,#ffd166);transition:width .35s}
+@container (min-width:760px){
+  .kbd{min-height:68px;font-size:17px;border-radius:14px}
+  .kbd small{font-size:12px}
+  .kbd.fn{min-height:50px;font-size:13.5px}
+  .kbd-row{gap:8px;margin-bottom:8px}
+  .kbd-arrows{gap:8px}
+  .kbd-board{padding:20px;border-radius:26px}
+  .sw{min-height:118px}
+}
+@container (max-width:560px){
+  .kbd-board{padding:9px;border-radius:16px}
+  .kbd-row{gap:3px;margin-bottom:3px}
+  .kbd-arrows{gap:3px}
+  .kbd{min-height:42px;font-size:10.5px;border-radius:7px;border-bottom-width:2px;padding:3px 0}
+  .kbd small{display:none}
+  .kbd.fn{min-height:34px;font-size:9.5px}
+  .kbd .k-full{display:none}
+  .kbd .k-short{display:block}
+  .kbd.wide{padding-left:5px}
+  .kbd.right{padding-right:5px}
+  .sw{min-height:62px;flex-basis:52px}
+  .sw-label{font-size:10px;padding:1px 7px}
+}
+
+/* battery gauge + speaker pads */
+.bat-gauge{height:16px;border-radius:999px;background:rgba(20,2,8,.52);border:1px solid var(--line);overflow:hidden;margin:12px 0 6px}
+.bat-gauge i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff5a4e,#ffb340 55%,#35e0a1)}
+.spk-pads{display:flex;gap:12px;margin-top:14px;flex:1}
+.spk-pad{flex:1;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;border:1px solid var(--line);background:var(--field);
+  text-align:center;color:var(--muted);font-weight:700;font-size:14px;transition:all .25s}
+.spk-pad svg{width:30px;height:30px;stroke:currentColor;display:block;margin:0 auto 6px}
+.spk-pad.on{color:#fff;border-color:var(--cyan);background:rgba(255,209,102,.20);
+  box-shadow:0 0 0 1px var(--cyan),0 12px 28px rgba(0,0,0,.32)}
+
+/* click korle boro panel */
+body.tool-open{overflow:hidden}
+#toolOverlay{position:fixed;inset:0;z-index:260;display:none;place-items:center;padding:22px;
+  background:rgba(24,3,10,.74);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+#toolOverlay.show{display:grid;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.tool-sheet{width:min(1180px,100%);border-radius:34px;overflow:auto;scrollbar-width:thin;outline:none;
+  max-height:calc(100dvh - 44px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tool-sheet .tool{border:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:36px;cursor:auto}
+.tool-sheet .tool::before{display:none}
+.tool-sheet .tool h3{font-size:clamp(24px,3.4vw,34px)}
+.tool-sheet .tool h3 svg{width:32px;height:32px}
+.tool-sheet .tool p{font-size:16px;max-width:840px;line-height:1.65}
+.tool-sheet .expand-btn{display:none}
+.tool-sheet .result{font-size:15.5px;padding:18px 20px}
+.tool-sheet video.cam{max-height:56dvh}
+.tool-sheet .meter{height:18px}
+.tool-close{position:sticky;top:16px;float:right;z-index:5;margin:16px 16px 0 0;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line2);background:linear-gradient(145deg,rgba(255,90,78,.92),rgba(179,18,54,.94));color:#fff;
+  font-size:21px;line-height:1;display:grid;place-items:center;
+  box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.tool-close:hover{transform:scale(1.06)}
+@media(max-width:640px){
+  .tool{padding:20px}
+  #toolOverlay{padding:10px}
+  .tool-sheet{border-radius:26px;max-height:calc(100dvh - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tool-sheet .tool{padding:26px 16px 30px}
+  .tool-close{top:10px;margin:10px 10px 0 0;width:46px;height:46px}
+  .expand-btn span{display:none}
+  .expand-btn{padding:9px 12px}
+}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
@@ -591,6 +708,7 @@ html[lang="bn"] .rail-btn small{font-size:9px}
 </div>
 
 <div id="screenTest" role="button" aria-label="Screen test, click for next color"><span>Click = next color &middot; Esc = ber hou &middot; dead pixel / bleed khujo</span></div>
+<div id="toolOverlay" role="dialog" aria-modal="true" aria-label="Boro kore khulo"><div class="tool-sheet glass" id="toolSheet" tabindex="-1"><button type="button" class="tool-close" id="toolClose" aria-label="Bondho koro">&#10005;</button><div id="toolSlot"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -920,20 +1038,26 @@ var OSNAME={win:"Windows",mac:"macOS",lin:"Linux"};
 
 /* ---------- tool panels (HTML) ---------- */
 function toolCard(iconName,title,desc,inner){
- return '<div class="tool glass"><h3>'+icon(iconName)+esc(title)+'</h3><p>'+desc+'</p>'+inner+'</div>';
+ return '<div class="tool glass expandable"><div class="tool-head"><h3>'+icon(iconName)+esc(title)+'</h3>'
+  +'<button type="button" class="expand-btn" data-expand aria-label="Boro kore khulo">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>'
+  +'<span>Boro kore khulo</span></button></div><p>'+desc+'</p>'+inner+'</div>';
 }
 var TOOLS={};
 TOOLS.laptop='<div class="tools">'
  +toolCard("search","Screen Test — dead pixel / bleed","Prottek color full-screen-e dekho. Click korle next color, Esc dile ber hobe.",
    '<div class="swatches" id="swatches"></div>')
  +toolCard("zap","Keyboard Test","Ei box-e click kore keyboard-er prottek key chap dao. Je key kaj kore, seta sobuj hobe.",
-   '<div class="row"><button class="btn ghost small" id="kbdStart">Keyboard test shuru</button><span class="chip" id="kbdCount">0 key</span></div><div class="kbd-grid" id="kbdGrid"></div>')
+   '<div class="row"><button class="btn ghost small" id="kbdStart">Keyboard test shuru</button><button class="btn ghost small" id="kbdReset">Reset</button><span class="chip" id="kbdCount">0 key</span><span class="chip" id="kbdTotal"></span></div><div class="kbd-progress" aria-hidden="true"><i id="kbdBar"></i></div><div class="kbd-board" id="kbdGrid"></div>')
  +toolCard("battery","Battery Health Calculator","Battery report theke Design Capacity ar Full Charge Capacity (mWh) boshao.",
    '<div class="row"><input class="field" id="batDesign" inputmode="numeric" placeholder="Design capacity (mWh)"><input class="field" id="batFull" inputmode="numeric" placeholder="Full charge capacity"></div>'
    +'<div class="row" style="margin-top:9px"><button class="btn" id="batBtn">Health ber koro</button></div><div class="result" id="batResult"></div>')
  +toolCard("mic","Speaker + Camera + Mic Test","Left/right speaker alada shuno. Camera-mic test-e browser permission chaibe — video kothao jay na, ekhanei dekha jay.",
    '<div class="row"><button class="btn ghost small" data-spk="-1">Left speaker</button><button class="btn ghost small" data-spk="1">Right speaker</button>'
-   +'<button class="btn ghost small" id="camBtn">Camera + Mic</button></div><video class="cam" id="camVideo" autoplay playsinline muted></video><div class="meter" id="micMeter"><i></i></div><div class="result" id="camResult"></div>')
+   +'<button class="btn ghost small" id="camBtn">Camera + Mic</button></div>'
+   +'<div class="spk-pads"><div class="spk-pad" id="spkPadL"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Left speaker</span></div>'
+   +'<div class="spk-pad" id="spkPadR"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Right speaker</span></div></div>'
+   +'<video class="cam" id="camVideo" autoplay playsinline muted></video><div class="meter" id="micMeter"><i></i></div><div class="result" id="camResult"></div>')
  +'</div>'
  +'<div class="group glass"><h3><span class="n">⌘</span> Command Library — copy kore chalao</h3>'
  +'<div class="searchbar"><input class="field" id="cmdSearch" placeholder="Command khujo — jemon: battery, serial, ssd, ram..."></div>'
@@ -1185,7 +1309,7 @@ $("#dialCodes").innerHTML=DIAL.map(function(d){
 /* ---------- laptop tools ---------- */
 var COLORS=[["#ffffff","Sada"],["#000000","Kalo"],["#ff0000","Lal"],["#00ff00","Sobuj"],["#0000ff","Nil"],["#808080","Dhushor"],["#ffff00","Holud"],["#00ffff","Cyan"]];
 $("#swatches").innerHTML=COLORS.map(function(c,i){
-  return '<button class="sw" data-color="'+i+'" style="background:'+c[0]+'" aria-label="'+c[1]+' screen test"></button>';
+  return '<button class="sw" data-color="'+i+'" style="background:'+c[0]+'" aria-label="'+c[1]+' screen test"><span class="sw-label">'+c[1]+'</span></button>';
 }).join("");
 var screenIdx=0,screenEl=$("#screenTest");
 function openScreen(i){screenIdx=i;screenEl.style.background=COLORS[i][0];screenEl.classList.add("show");
@@ -1195,21 +1319,91 @@ $$("#swatches .sw").forEach(function(b){b.addEventListener("click",function(){op
 screenEl.addEventListener("click",function(){screenIdx=(screenIdx+1)%COLORS.length;screenEl.style.background=COLORS[screenIdx][0]});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeScreen()});
 
-var KEYS=["Esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","`","1","2","3","4","5","6","7","8","9","0","-","=","Backspace","Tab","Q","W","E","R","T","Y","U","I","O","P","[","]","\\","Caps","A","S","D","F","G","H","J","K","L",";","'","Enter","Shift","Z","X","C","V","B","N","M",",",".","/","Ctrl","Alt","Space","←","↑","↓","→"];
-$("#kbdGrid").innerHTML=KEYS.map(function(k){return '<span class="kbd" data-key="'+esc(k)+'">'+esc(k)+'</span>'}).join("");
+/* asol keyboard layout — row onujayi, sothik size-er key (unit: 1 = ekta normal key) */
+function K(k,u,sub,cls){return {k:k,u:u||1,sub:sub||"",cls:cls||""}}
+var KBD_ROWS=[
+ [K("Esc",1,"","fn"),{sp:.34},K("F1",1,"","fn"),K("F2",1,"","fn"),K("F3",1,"","fn"),K("F4",1,"","fn"),{sp:.33},
+  K("F5",1,"","fn"),K("F6",1,"","fn"),K("F7",1,"","fn"),K("F8",1,"","fn"),{sp:.33},
+  K("F9",1,"","fn"),K("F10",1,"","fn"),K("F11",1,"","fn"),K("F12",1,"","fn"),K("Del",1,"","fn")],
+ [K("`",1,"~"),K("1",1,"!"),K("2",1,"@"),K("3",1,"#"),K("4",1,"$"),K("5",1,"%"),K("6",1,"^"),K("7",1,"&"),
+  K("8",1,"*"),K("9",1,"("),K("0",1,")"),K("-",1,"_"),K("=",1,"+"),{k:"Backspace",u:2,cls:"right",short:"\u232B"}],
+ [K("Tab",1.5,"","wide"),K("Q"),K("W"),K("E"),K("R"),K("T"),K("Y"),K("U"),K("I"),K("O"),K("P"),
+  K("[",1,"{"),K("]",1,"}"),K("\\",1.5,"|")],
+ [K("Caps",1.75,"","wide"),K("A"),K("S"),K("D"),K("F"),K("G"),K("H"),K("J"),K("K"),K("L"),
+  K(";",1,":"),K("'",1,'"'),K("Enter",2.25,"","right")],
+ [{k:"Shift",id:"ShiftL",u:2.25,cls:"wide"},K("Z"),K("X"),K("C"),K("V"),K("B"),K("N"),K("M"),
+  K(",",1,"<"),K(".",1,">"),K("/",1,"?"),{k:"Shift",id:"ShiftR",u:2.75,cls:"right"}],
+ [{k:"Ctrl",id:"CtrlL",u:1.5,cls:"wide"},{k:"Win",id:"WinL",u:1.25},{k:"Alt",id:"AltL",u:1.25},
+  K("Space",5.5),{k:"Alt",id:"AltR",u:1.25},{k:"Ctrl",id:"CtrlR",u:1.25},
+  K("\u2190"),{arrows:["\u2191","\u2193"]},K("\u2192")]
+];
+var KBD_TOTAL=0;
+function kbdKeyHTML(o){
+  KBD_TOTAL++;
+  var id=o.id||o.k;
+  var label=o.short?'<span class="k-full">'+esc(o.k)+'</span><span class="k-short">'+esc(o.short)+'</span>':esc(o.k);
+  return '<span class="kbd'+(o.cls?" "+o.cls:"")+'" data-key="'+esc(id)+'" style="--u:'+(o.u||1)+'">'
+    +(o.sub?'<small>'+esc(o.sub)+'</small>':"")+label+'</span>';
+}
+$("#kbdGrid").innerHTML=KBD_ROWS.map(function(row){
+  return '<div class="kbd-row">'+row.map(function(o){
+    if(o.sp)return '<span class="kbd-spacer" style="--u:'+o.sp+'"></span>';
+    if(o.arrows)return '<span class="kbd-arrows">'+o.arrows.map(function(a){return kbdKeyHTML({k:a})}).join("")+'</span>';
+    return kbdKeyHTML(o);
+  }).join("")+'</div>';
+}).join("");
+$("#kbdTotal").textContent="Mot "+KBD_TOTAL+" key";
 var kbdOn=false,kbdHit={};
-$("#kbdStart").addEventListener("click",function(){
-  kbdOn=!kbdOn;this.textContent=kbdOn?"Test bondho koro (key chap dao)":"Keyboard test shuru";
+function kbdRefresh(){
+  var n=Object.keys(kbdHit).length;
+  $("#kbdCount").textContent=n?n+" key kaj koreche":"0 key";
+  $("#kbdBar").style.width=Math.round(n/KBD_TOTAL*100)+"%";
+}
+function kbdSet(on){
+  kbdOn=on;
+  $("#kbdStart").textContent=kbdOn?"Test bondho koro (key chap dao)":"Keyboard test shuru";
   if(kbdOn)toast("Ekhon keyboard-er key gulo chap dao");
+}
+$("#kbdStart").addEventListener("click",function(){kbdSet(!kbdOn);this.blur()});
+$("#kbdReset").addEventListener("click",function(){
+  kbdHit={};
+  $$("#kbdGrid .kbd.hit").forEach(function(el){el.classList.remove("hit")});
+  kbdRefresh();this.blur();
 });
+var KBD_CODE={Escape:"Esc",Backspace:"Backspace",Tab:"Tab",CapsLock:"Caps",Enter:"Enter",NumpadEnter:"Enter",
+  Space:"Space",ShiftLeft:"ShiftL",ShiftRight:"ShiftR",ControlLeft:"CtrlL",ControlRight:"CtrlR",
+  AltLeft:"AltL",AltRight:"AltR",MetaLeft:"WinL",MetaRight:"WinL",Delete:"Del",
+  ArrowLeft:"\u2190",ArrowRight:"\u2192",ArrowUp:"\u2191",ArrowDown:"\u2193",
+  Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",IntlBackslash:"\\",
+  Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/",NumpadDecimal:".",NumpadDivide:"/",
+  NumpadMultiply:"8",NumpadSubtract:"-",NumpadAdd:"="};
+function kbdName(e){
+  if(e.code){
+    if(KBD_CODE[e.code])return KBD_CODE[e.code];
+    var m=e.code.match(/^Key([A-Z])$/)||e.code.match(/^Digit(\d)$/)||e.code.match(/^Numpad(\d)$/);
+    if(m)return m[1];
+    if(/^F\d{1,2}$/.test(e.code))return e.code;
+  }
+  var map={ArrowLeft:"\u2190",ArrowRight:"\u2192",ArrowUp:"\u2191",ArrowDown:"\u2193",
+    Control:"CtrlL",Shift:"ShiftL",Alt:"AltL",Meta:"WinL",CapsLock:"Caps",Escape:"Esc",Delete:"Del"," ":"Space"};
+  var name=e.key.length===1?e.key.toUpperCase():e.key;
+  return map[name]||name;
+}
+function kbdTyping(e){
+  var t=e.target;
+  return t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
+}
 document.addEventListener("keydown",function(e){
-  if(!kbdOn)return;
-  var name=e.key===" "?"Space":e.key.length===1?e.key.toUpperCase():e.key;
-  var map={ArrowLeft:"←",ArrowRight:"→",ArrowUp:"↑",ArrowDown:"↓",Control:"Ctrl",CapsLock:"Caps",Escape:"Esc"};
-  name=map[name]||name;
+  if(!kbdOn||kbdTyping(e))return;
+  var name=kbdName(e);
   var el=$('#kbdGrid .kbd[data-key="'+name.replace(/"/g,"")+'"]');
-  if(el){el.classList.add("hit");kbdHit[name]=1;$("#kbdCount").textContent=Object.keys(kbdHit).length+" key kaj koreche"}
-  if(["Tab","Space","Alt"].indexOf(name)>-1)e.preventDefault();
+  if(el){el.classList.add("hit","down");if(!kbdHit[name]){kbdHit[name]=1;kbdRefresh()}}
+  if(["Tab","Space","Enter","Backspace","AltL","AltR","\u2190","\u2191","\u2192","\u2193","/","'","`"].indexOf(name)>-1
+     ||/^F\d{1,2}$/.test(name))e.preventDefault();
+});
+document.addEventListener("keyup",function(e){
+  var el=$('#kbdGrid .kbd[data-key="'+kbdName(e).replace(/"/g,"")+'"]');
+  if(el)el.classList.remove("down");
 });
 
 $("#batBtn").addEventListener("click",function(){
@@ -1217,13 +1411,16 @@ $("#batBtn").addEventListener("click",function(){
   if(!d||!f){showResult("#batResult","Duita capacity-i boshao — battery report-e pabe.");return}
   var pct=Math.round(f/d*100);
   var tag=pct>=90?'<span class="tag ok">Khub bhalo</span>':pct>=80?'<span class="tag ok">Bhalo</span>':pct>=65?'<span class="tag warn">Majhari — dam komao</span>':'<span class="tag bad">Durbol — battery bodlate hobe</span>';
-  showResult("#batResult",tag+'<br>Battery health: <b>'+pct+'%</b> ('+f.toLocaleString()+" / "+d.toLocaleString()+" mWh)"+
+  showResult("#batResult",tag+'<div class="bat-gauge"><i style="width:'+Math.min(pct,100)+'%"></i></div>Battery health: <b>'+pct+'%</b> ('+f.toLocaleString()+" / "+d.toLocaleString()+" mWh)"+
     (pct>100?'<br><span class="note">100%-er beshi dekhale report-er number ulta bosiyecho kina dekho.</span>':""));
   logHistory("battery","Battery health check",pct+"% health");
 });
 
 var audioCtx=null;
 $$("[data-spk]").forEach(function(b){b.addEventListener("click",function(){
+  b.blur();
+  var pad=$(+b.dataset.spk<0?"#spkPadL":"#spkPadR");
+  if(pad){pad.classList.add("on");setTimeout(function(){pad.classList.remove("on")},950)}
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended")audioCtx.resume();
@@ -1239,6 +1436,7 @@ $$("[data-spk]").forEach(function(b){b.addEventListener("click",function(){
 
 var camStream=null;
 $("#camBtn").addEventListener("click",function(){
+  this.blur();
   if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null;
     $("#camVideo").style.display="none";$("#micMeter").style.display="none";this.textContent="Camera + Mic";return}
   var btn=this;
@@ -2469,6 +2667,66 @@ $$("button",aiChips).forEach(function(b){b.addEventListener("click",function(){
   updateProfileUI();
 })();
 </script>
+
+<script>
+"use strict";
+/* ---------- section click -> boro panel ---------- */
+(function(){
+  var overlay=$("#toolOverlay"),sheet=$("#toolSheet"),slot=$("#toolSlot"),closeBtn=$("#toolClose");
+  var openCard=null,placeholder=null,lastFocus=null;
+  function isKeyboard(card){return !!$("#kbdGrid",card)}
+  function openTool(card){
+    if(openCard===card)return;
+    if(openCard)closeTool(true);
+    openCard=card;lastFocus=document.activeElement;
+    placeholder=document.createElement("div");
+    placeholder.className="glass";
+    placeholder.style.visibility="hidden";
+    placeholder.style.minHeight=card.offsetHeight+"px";
+    card.parentNode.insertBefore(placeholder,card);
+    slot.appendChild(card);
+    overlay.classList.add("show");
+    document.body.classList.add("tool-open");
+    sheet.scrollTop=0;
+    sheet.focus({preventScroll:true});
+    if(isKeyboard(card)&&typeof kbdOn!=="undefined"&&!kbdOn&&typeof kbdSet==="function")kbdSet(true);
+  }
+  function closeTool(silent){
+    if(!openCard)return;
+    var card=openCard;openCard=null;
+    if(placeholder&&placeholder.parentNode)placeholder.parentNode.insertBefore(card,placeholder);
+    if(placeholder)placeholder.remove();
+    placeholder=null;
+    overlay.classList.remove("show");
+    document.body.classList.remove("tool-open");
+    if(!silent){
+      var btn=$("[data-expand]",card);
+      if(btn)btn.focus({preventScroll:true});
+    }
+  }
+  document.addEventListener("click",function(e){
+    var exp=e.target.closest("[data-expand]");
+    if(exp){var c=exp.closest(".tool");if(c)openTool(c);return}
+    if(openCard)return;
+    var card=e.target.closest(".tool.expandable");
+    if(!card)return;
+    if(e.target.closest("button,input,select,textarea,a,video,label"))return;
+    if(window.getSelection&&String(window.getSelection()).trim())return;
+    openTool(card);
+  });
+  closeBtn.addEventListener("click",function(){closeTool()});
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeTool()});
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape"||!openCard)return;
+    if($("#screenTest").classList.contains("show"))return;
+    /* keyboard test cholle prothom Esc chap-e Esc key-ta-i test hobe, panel bondho hobe na */
+    if(isKeyboard(openCard)&&typeof kbdOn!=="undefined"&&kbdOn
+       &&typeof kbdHit!=="undefined"&&!kbdHit["Esc"])return;
+    e.stopPropagation();
+    closeTool();
+  },true);
+})();
+</script>
 <script>
 "use strict";
 /* ---------- Bangla / English language toggle ---------- */
@@ -2496,6 +2754,8 @@ Object.assign(BN_DICT,{"UUID format": "ইউইউআইডি ফরম্য�
 Object.assign(BN_DICT,{"Language set to English": "ভাষা ইংরেজি করা হয়েছে", "Hello! I am the Checker Assistant. Laptop, phone, parts or watch — what do you want to check? Ask in English.": "আসসালামু আলাইকুম! আমি চেকার সহকারী। ল্যাপটপ, ফোন, যন্ত্রাংশ বা ঘড়ি — কী চেক করতে চাও? বাংলায় প্রশ্ন করো।", "I remember our last chat — what shall we check now?": "আগের কথা মনে আছে। নতুন কী চেক করবে?", "I can help with laptop, phone, PC parts, watch and electronics checks — try asking about battery health, IMEI, SSD, serial numbers, or which command to run. You can also paste a 15-digit IMEI here and I'll verify it.": "আমি ল্যাপটপ, ফোন, পিসি যন্ত্রাংশ, ঘড়ি আর ইলেকট্রনিক্স চেক নিয়ে সাহায্য করতে পারি — ব্যাটারির স্বাস্থ্য, আইএমইআই, এসএসডি, সিরিয়াল নম্বর বা কোন কমান্ড দিবে জিজ্ঞেস করো। ১৫ অঙ্কের আইএমইআই এখানে লিখে দিলে যাচাই করে দিবো।", "Assalamu alaikum! Ami Checker Assistant. Laptop, phone, parts ba watch — ki check korte chao? Bangla ba English, jekono bhashay proshno koro.": "আসসালামু আলাইকুম! আমি চেকার সহকারী। ল্যাপটপ, ফোন, যন্ত্রাংশ বা ঘড়ি — কী চেক করতে চাও? বাংলায় প্রশ্ন করো।", "Ager kotha mone ache. Notun ki check korbe?": "আগের কথা মনে আছে। নতুন কী চেক করবে?", "Ami laptop, phone, PC parts, watch ar electronics check niye help korte pari — battery health, IMEI, SSD, serial, ba kon command dibe jiggesh koro. 15 digit IMEI ekhane likhe dile check kore dibo.": "আমি ল্যাপটপ, ফোন, পিসি যন্ত্রাংশ, ঘড়ি আর ইলেকট্রনিক্স চেক নিয়ে সাহায্য করতে পারি — ব্যাটারির স্বাস্থ্য, আইএমইআই, এসএসডি, সিরিয়াল নম্বর বা কোন কমান্ড দিবে জিজ্ঞেস করো। ১৫ অঙ্কের আইএমইআই এখানে লিখে দিলে যাচাই করে দিবো।", "How do I check laptop battery?": "ল্যাপটপের ব্যাটারি চেক কিভাবে?", "How do I check an IMEI?": "আইএমইআই চেক করবো কিভাবে?", "How do I tell if an SSD is fake?": "এসএসডি নকল কিনা বুঝবো কিভাবে?", "Rolex year from serial?": "রোলেক্স সিরিয়াল দিয়ে সাল?", "How to check a used laptop?": "পুরাতন ল্যাপটপ চেক কিভাবে?"});
 Object.assign(EN_DICT,{"Asol Naki Nakol Checker": "Real or Fake Checker", "Click = next color · Esc = ber hou · dead pixel / bleed khujo": "Click = next color · Esc = exit · look for dead pixels / bleed", "GPU VRAM thik ache": "GPU VRAM is correct", "Command Library — copy kore chalao": "Command Library — copy and run", "Ager check gulo": "Past checks", "H2testw diye full write+verify chalao, error manei fake capacity": "Run a full write+verify with H2testw; an error means fake capacity", "CPU-Z, GPU-Z, CrystalDiskInfo, HWiNFO, MemTest86, OCCT — official site theke namate hobe": "CPU-Z, GPU-Z, CrystalDiskInfo, HWiNFO, MemTest86, OCCT — download from the official sites", "Watch check: serial + movement number + papers tin tai milte hobe, expert diye khuliye verify": "Watch check: serial + movement number + papers must all match; have an expert open and verify", "15 digit": "15 digits", "), dwitiyo = month (": "), second = month (", "), porer duita = month (": "), next two = month (", "Checksum vul": "Invalid checksum", "· TAC database-e nai": "· not in the TAC database", "Power bank hisab": "Power bank calculation", "Serial analyze": "Serial analysis", "Rolex serial year pray": "Rolex serial year approx.", "Rolex random serial (2010+)": "Rolex random serial (2010+)", "Rolex puraton numeric serial": "Rolex old numeric serial", "Rolex serial format mile nai": "Rolex serial format does not match", "Seiko serial format mile nai": "Seiko serial format does not match", "Omega serial year pray": "Omega serial year approx.", "Omega serial range-er baire": "Omega serial outside the range", "Omega serial format mile nai": "Omega serial format does not match", "Citizen serial format mile nai": "Citizen serial format does not match", "Casio serial theke year bola jay na": "Casio serial does not reveal the year", "Apple Watch serial format thik": "Apple Watch serial format valid", "Apple Watch serial format mile nai": "Apple Watch serial format does not match", "Serial format osavabik": "Unusual serial format", "Check digit vul": "Invalid check digit", "database-e nai": "not in the database", "Electro": "Electro", "Bondho koro": "Close", "ভাষা বাংলা করা হয়েছে": "Language set to Bangla", "আসসালামু আলাইকুম! আমি চেকার সহকারী। ল্যাপটপ, ফোন, যন্ত্রাংশ বা ঘড়ি — কী চেক করতে চাও? বাংলায় প্রশ্ন করো।": "Hello! I am the Checker Assistant. Laptop, phone, parts or watch — what do you want to check? Ask in English.", "আগের কথা মনে আছে। নতুন কী চেক করবে?": "I remember our last chat — what shall we check now?", "আমি ল্যাপটপ, ফোন, পিসি যন্ত্রাংশ, ঘড়ি আর ইলেকট্রনিক্স চেক নিয়ে সাহায্য করতে পারি — ব্যাটারির স্বাস্থ্য, আইএমইআই, এসএসডি, সিরিয়াল নম্বর বা কোন কমান্ড দিবে জিজ্ঞেস করো। ১৫ অঙ্কের আইএমইআই এখানে লিখে দিলে যাচাই করে দিবো।": "I can help with laptop, phone, PC parts, watch and electronics checks — try asking about battery health, IMEI, SSD, serial numbers, or which command to run. You can also paste a 15-digit IMEI here and I'll verify it.", "Assalamu alaikum! Ami Checker Assistant. Laptop, phone, parts ba watch — ki check korte chao? Bangla ba English, jekono bhashay proshno koro.": "Hello! I am the Checker Assistant. Laptop, phone, parts or watch — what do you want to check? Ask in English.", "Ager kotha mone ache. Notun ki check korbe?": "I remember our last chat — what shall we check now?", "Ami laptop, phone, PC parts, watch ar electronics check niye help korte pari — battery health, IMEI, SSD, serial, ba kon command dibe jiggesh koro. 15 digit IMEI ekhane likhe dile check kore dibo.": "I can help with laptop, phone, PC parts, watch and electronics checks — try asking about battery health, IMEI, SSD, serial numbers, or which command to run. You can also paste a 15-digit IMEI here and I'll verify it.", "ল্যাপটপের ব্যাটারি চেক কিভাবে?": "How do I check laptop battery?", "আইএমইআই চেক করবো কিভাবে?": "How do I check an IMEI?", "এসএসডি নকল কিনা বুঝবো কিভাবে?": "How do I tell if an SSD is fake?", "রোলেক্স সিরিয়াল দিয়ে সাল?": "Rolex year from serial?", "পুরাতন ল্যাপটপ চেক কিভাবে?": "How to check a used laptop?"});
 Object.assign(BN_DICT,{"tomar@email.com":"তোমার@ইমেইল.কম","Thik email likho — jemon tomar@email.com":"ঠিক ইমেইল লেখো — যেমন তোমার@ইমেইল.কম"});
+Object.assign(EN_DICT,{"Boro kore khulo":"Open bigger","Reset":"Reset","Sada":"White","Kalo":"Black","Lal":"Red","Sobuj":"Green","Nil":"Blue","Dhushor":"Grey","Holud":"Yellow","Cyan":"Cyan"});
+Object.assign(BN_DICT,{"Boro kore khulo":"বড় করে খুলো","Reset":"রিসেট","Sada":"সাদা","Kalo":"কালো","Lal":"লাল","Sobuj":"সবুজ","Nil":"নীল","Dhushor":"ধূসর","Holud":"হলুদ","Cyan":"সায়ান"});
 /*__I18N_DICT__*/
 (function(){
   var textOrig=new WeakMap(),attrOrig=new WeakMap();
@@ -2545,6 +2805,7 @@ Object.assign(BN_DICT,{"tomar@email.com":"তোমার@ইমেইল.কম
       if(m=t.match(/^(\d+) ta check hoyeche\. Ontoto identity, lock ar battery\/storage check na kore decision nio na\.$/))
         return bnNum(m[1])+"টি চেক হয়েছে। অন্তত পরিচয়, লক আর ব্যাটারি/স্টোরেজ চেক না করে সিদ্ধান্ত নিও না।";
       if(m=t.match(/^(\d+) key kaj koreche$/))return bnNum(m[1])+"টি কী কাজ করেছে";
+      if(m=t.match(/^Mot (\d+) key$/))return "মোট "+bnNum(m[1])+"টি কী";
       if(m=t.match(/^(\d+) ta problem mark kora ache — dam komanor somoy egulo dekhao$/))
         return bnNum(m[1])+"টি সমস্যা চিহ্ন দেওয়া আছে — দাম কমানোর সময় এগুলো দেখাও";
       if(m=t.match(/^Profile create hoyeche — welcome, (.+)!$/))return "প্রোফাইল তৈরি হয়েছে — স্বাগতম, "+m[1]+"!";
@@ -2595,6 +2856,7 @@ Object.assign(BN_DICT,{"tomar@email.com":"তোমার@ইমেইল.কম
       if(m=t.match(/^(\d+) ta check hoyeche\. Ontoto identity, lock ar battery\/storage check na kore decision nio na\.$/))
         return m[1]+" checks done. Do not decide without at least identity, lock and battery/storage checks.";
       if(m=t.match(/^(\d+) key kaj koreche$/))return m[1]+" keys working";
+      if(m=t.match(/^Mot (\d+) key$/))return "Total "+m[1]+" keys";
       if(m=t.match(/^(\d+) ta problem mark kora ache — dam komanor somoy egulo dekhao$/))
         return m[1]+" problems marked — show these when negotiating the price";
       if(m=t.match(/^Profile create hoyeche — welcome, (.+)!$/))return "Profile created — welcome, "+m[1]+"!";
